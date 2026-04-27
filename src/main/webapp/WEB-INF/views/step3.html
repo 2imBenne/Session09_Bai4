@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký RikkeiMall - Xác nhận</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-bottom: 20px; }
+        .section { margin-bottom: 25px; padding: 15px; border: 1px solid #eee; border-radius: 4px; background: #fafafa; }
+        .section h3 { margin-top: 0; color: #007bff; border-bottom: 1px dashed #ccc; padding-bottom: 5px; }
+        .row { display: flex; margin-bottom: 10px; border-bottom: 1px dotted #ccc; padding-bottom: 5px; }
+        .label { font-weight: bold; width: 180px; color: #555; }
+        .value { flex: 1; color: #333; }
+        .btn { padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-right: 10px; text-decoration: none; display: inline-block; }
+        .btn:hover { background-color: #218838; }
+        .btn-secondary { background-color: #6c757d; }
+        .btn-secondary:hover { background-color: #5a6268; }
+        .progress-bar { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .step { font-weight: bold; padding: 10px; border-radius: 4px; background: #e9ecef; color: #aaa; flex: 1; text-align: center; margin: 0 5px; }
+        .step.active { background: #007bff; color: white; }
+        .step.done { background: #28a745; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="step done">Bước 1: Cá nhân</div>
+            <div class="step done">Bước 2: Gian hàng</div>
+            <div class="step active">Bước 3: Xác nhận</div>
+        </div>
+        
+        <h2>Xác nhận thông tin đăng ký</h2>
+        
+        <div class="section">
+            <h3>1. Thông tin cá nhân</h3>
+            <div class="row">
+                <div class="label">Họ và Tên:</div>
+                <div class="value" th:text="${registrationForm.fullName}"></div>
+            </div>
+            <div class="row">
+                <div class="label">CMND/CCCD:</div>
+                <div class="value" th:text="${registrationForm.idCardNumber}"></div>
+            </div>
+            <div class="row">
+                <div class="label">Số điện thoại:</div>
+                <div class="value" th:text="${registrationForm.phoneNumber}"></div>
+            </div>
+            <div class="row">
+                <div class="label">Email:</div>
+                <div class="value" th:text="${registrationForm.email}"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>2. Thông tin gian hàng</h3>
+            <div class="row">
+                <div class="label">Tên gian hàng:</div>
+                <div class="value" th:text="${registrationForm.shopName}"></div>
+            </div>
+            <div class="row">
+                <div class="label">Địa chỉ lấy hàng:</div>
+                <div class="value" th:text="${registrationForm.shopAddress}"></div>
+            </div>
+            <div class="row">
+                <div class="label">Mã số thuế:</div>
+                <div class="value" th:text="${registrationForm.taxCode}"></div>
+            </div>
+            <div class="row">
+                <div class="label">Ngành hàng:</div>
+                <div class="value" th:text="${registrationForm.businessCategory}"></div>
+            </div>
+        </div>
+        
+        <form th:action="@{/register/finish}" th:object="${registrationForm}" method="post">
+            <a th:href="@{/register/step2}" class="btn btn-secondary">Quay lại</a>
+            <button type="submit" class="btn">Xác nhận & Hoàn tất</button>
+        </form>
+    </div>
+</body>
+</html>

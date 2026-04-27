@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký RikkeiMall - Bước 1</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input[type="text"], input[type="email"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn { padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        .btn:hover { background-color: #0056b3; }
+        .progress-bar { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .step { font-weight: bold; padding: 10px; border-radius: 4px; background: #e9ecef; color: #aaa; flex: 1; text-align: center; margin: 0 5px; }
+        .step.active { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="step active">Bước 1: Cá nhân</div>
+            <div class="step">Bước 2: Gian hàng</div>
+            <div class="step">Bước 3: Xác nhận</div>
+        </div>
+        
+        <h2>Thông tin cá nhân</h2>
+        <form th:action="@{/register/step1}" th:object="${registrationForm}" method="post">
+            <div class="form-group">
+                <label for="fullName">Họ và Tên:</label>
+                <input type="text" id="fullName" th:field="*{fullName}" required placeholder="Nguyễn Văn A">
+            </div>
+            <div class="form-group">
+                <label for="idCardNumber">CMND/CCCD:</label>
+                <input type="text" id="idCardNumber" th:field="*{idCardNumber}" required placeholder="012345678912">
+            </div>
+            <div class="form-group">
+                <label for="phoneNumber">Số điện thoại:</label>
+                <input type="text" id="phoneNumber" th:field="*{phoneNumber}" required placeholder="0901234567">
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" th:field="*{email}" required placeholder="example@mail.com">
+            </div>
+            
+            <button type="submit" class="btn">Tiếp theo</button>
+        </form>
+    </div>
+</body>
+</html>
